@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Encuentros Cercanos APK - Premium Style Sheet
+   ========================================================================== */
+
+/* Custom Variables & Tailwind 4 extension alignments */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base resets & improvements */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Keyframe Animations */
+
+/* Shining streak across buttons on hover */
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+.group:hover .group-hover\:animate-shine {
+  animation: shine 1.2s ease-in-out infinite;
+}
+
+/* Soft pulse heartbeat for CTA downloads */
+@keyframes ctaPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.35), 0 8px 10px -6px rgba(244, 63, 94, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 20px 35px -5px rgba(244, 63, 94, 0.5), 0 12px 16px -6px rgba(244, 63, 94, 0.45);
+  }
+}
+
+.animate-cta-pulse {
+  animation: ctaPulse 2.8s infinite ease-in-out;
+}
+
+/* Slow bouncing animation for floaters */
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 4s infinite ease-in-out;
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 2s infinite ease-in-out;
+}
+
+/* Swipe animations for interactive phone simulation */
+@keyframes swipeLeft {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-150%) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeRight {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(150%) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+.swipe-left-anim {
+  animation: swipeLeft 0.5s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.swipe-right-anim {
+  animation: swipeRight 0.5s forwards cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Hover effects for bento grid cards and screenshots */
+.profile-card {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Glassmorphism custom layouts */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px border rgba(255, 255, 255, 0.05);
+}
+
+/* Simulated Stepper connector glows */
+@keyframes progressBarCycle {
+  0% {
+    width: 0%;
+  }
+  80%, 100% {
+    width: 100%;
+  }
+}
+
+/* Custom styles for the accordion collapse behavior */
+.faq-content {
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease-out;
+}
+
+.faq-active .faq-content {
+  max-height: 250px; /* Safe upper bound for text block */
+}
+
+.faq-active .faq-icon {
+  transform: rotate(180deg);
+  color: #ff3366;
+}
+
+/* Beautiful custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0c10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #20222e;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #313447;
+}
+
+/* Sticky Bottom Mobile Bar animation slides in */
+.sticky-bottom-show {
+  transform: translateY(0) !important;
+}
+
+/* Custom progress loading bar inside the downloading modal */
+.modal-progress-active {
+  transition: width 2.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "APK Descargar - Encuentros Cercanos",
+  "description": "Página de descarga de APK de alta conversión para conocer gente cerca en México.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
